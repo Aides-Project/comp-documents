@@ -3,7 +3,7 @@
   "id": "documents",
   "name": "Documents",
   "version": "1.0.0",
-  "minAidesVersion": "0.9.0",
+  "minAidesVersion": "0.8.0",
   "description": "Draft reports, inspect Word documents and edit selected paragraphs offline.",
   "license": "MIT",
   "keywords": [

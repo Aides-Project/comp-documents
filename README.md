@@ -1,6 +1,6 @@
 # Documents
 
-Review a selected DOCX offline with Aides 0.9.0 or later and its Office helper.
+Review a selected DOCX offline with Aides 0.8.0 or later and its Office helper.
 Enable Documents in one Area. Bind the connector to the chosen source with read
 access and enable the review Skill with that connector. In a local Chat ask
 “Which section mentions the launch? Quote the paragraph and check heading levels.”
@@ -61,7 +61,7 @@ can stop the operation. For a conflict, reopen and reselect the intended
 passage. For denial, ask the owner to review permissions. For an unknown save
 check the approval ID and destination before attempting another write.
 
-Keep the host and client on compatible 0.9.0 builds with file and format v1,
+Keep the host and client on compatible 0.8.0 builds with file and format v1,
 including selected-file page sources and format projections. No Microsoft
 account, Office installation or Widget is required. English is the fallback
 language. Simplified Chinese is included. External originals and approved
