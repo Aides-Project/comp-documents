@@ -1,0 +1,157 @@
+[
+  {
+    "connector": "documents",
+    "operation": "files",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "items": [],
+      "more": false,
+      "offset": 0,
+      "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "documents",
+    "operation": "files",
+    "caller": "agent",
+    "input": {
+      "limit": 201
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "outline",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "structure": true
+      }
+    },
+    "output": {
+      "result": {
+        "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "paragraphs": [
+          {
+            "anchor": "p0",
+            "text": "Sprint",
+            "style": "Heading1",
+            "level": 1,
+            "section": 0,
+            "blocked": false
+          }
+        ],
+        "tables": [],
+        "images": [],
+        "sections": [],
+        "warnings": []
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "documents",
+    "operation": "outline",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "structure": true
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "documents",
+    "operation": "outline",
+    "caller": "script",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "structure": true
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "outline",
+    "caller": "widget",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "structure": true
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "outline",
+    "caller": "automation",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "structure": true
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "outline",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "structure": true
+      },
+      "path": "source.docx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "outline",
+    "caller": "agent",
+    "input": {
+      "handle": "bad",
+      "params": {
+        "structure": true
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "outline",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "structure": false
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "outline",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "structure": true
+      }
+    },
+    "output": {
+      "result": {
+        "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    "expect": "deny"
+  }
+]
