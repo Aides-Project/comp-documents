@@ -1,0 +1,11 @@
+{
+  "files": {"items":[{"name":"Sprint.docx","handle":"synthetic-selected"}]},
+  "document": {"items":[
+    {"anchor":"p0","text":"Sprint","level":1,"section":0,"style":"Heading1","blocked":true},
+    {"anchor":"p1","text":"Due: 2026-08-15.","level":0,"section":0,"style":"Normal","blocked":false},
+    {"anchor":"p2","text":"","level":0,"section":0,"style":"Normal","blocked":true},
+    {"anchor":"p3","text":"Sprint","level":1,"section":0,"style":"Heading1","blocked":false},
+    {"anchor":"p4","text":"Due: 2026-08-15.","level":0,"section":0,"style":"Normal","blocked":false}
+  ]},
+  "sections":{"items":[{"section":0,"header":"Notes","footer":"","headerScope":[0],"footerScope":[]}]}
+}

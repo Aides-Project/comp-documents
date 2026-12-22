@@ -51,3 +51,20 @@ Use {"type":"header","section":1,"scope":[0,1],"find":"Old","text":"New"}
 or type footer. Never break inherited sections or work around blocked content.
 Compare the returned result against the inspection paragraph by paragraph.
 Show changed passages and warnings. Staging alone never saves a file.
+
+## Save and verify
+
+Ask the user to verify the proposed changes and selected destination. For Save As,
+use save with directory from files, name and the entire unchanged staged file
+descriptor in handle. If the name conflicts, ask for another. Overwriting needs
+an explicit request, source update grant and separate approval. Use overwrite
+with the original handle and the unchanged staged file object as staged.
+Never submit a directory, byte string, path or hand-built descriptor as a file.
+
+A waiting request is pending. A denied request ends the operation. Confirm only
+items with status ok and a digest equal to the staged digest. Report the receipt
+and saved name. For pending or unknown writes, use receipt with the approval ID,
+compare the destination, and do not automatically retry. To verify the saved
+copy by content, ask for read access to that copy, list again and reopen it
+with outline. Compare the resulting version and edited passages before
+reporting that independent verification passed.

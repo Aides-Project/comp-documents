@@ -466,5 +466,204 @@
       }
     },
     "expect": "accept"
+  },
+  {
+    "connector": "documents",
+    "operation": "paragraphs",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "structure": true,
+        "itemsKey": "paragraphs"
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "documents",
+    "operation": "paragraphs",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "structure": true,
+        "itemsKey": "paragraphs"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "paragraphs",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "structure": true,
+        "itemsKey": "__proto__"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "sections",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "structure": true,
+        "itemsKey": "sections"
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "documents",
+    "operation": "sections",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "structure": true,
+        "itemsKey": "sections"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "sections",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "structure": true,
+        "itemsKey": "__proto__"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Copy.docx",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Copy.docx",
+        "size": 3012,
+        "kind": "staged",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      }
+    },
+    "output": {
+      "receipt": "F7805D07-DB7B-4DE1-9B98-394712F2705A",
+      "items": [
+        {
+          "index": 0,
+          "name": "Copy.docx",
+          "status": "ok",
+          "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "documents",
+    "operation": "save",
+    "caller": "agent",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Copy.docx",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "save",
+    "caller": "agent",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Copy.docx",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Copy.docx",
+        "size": 3012,
+        "kind": "external",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "save",
+    "caller": "automation",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Copy.docx",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Copy.docx",
+        "size": 3012,
+        "kind": "staged",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "overwrite",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "staged": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Copy.docx",
+        "size": 3012,
+        "kind": "staged",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "documents",
+    "operation": "overwrite",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "staged": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "receipt",
+    "caller": "view",
+    "input": {
+      "receipt": "F7805D07-DB7B-4DE1-9B98-394712F2705A"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "documents",
+    "operation": "receipt",
+    "caller": "agent",
+    "input": {
+      "receipt": "not-receipt"
+    },
+    "expect": "deny"
   }
 ]
