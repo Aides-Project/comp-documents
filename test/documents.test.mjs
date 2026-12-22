@@ -26,3 +26,13 @@ test('Contract fixtures use the pinned CLI',{skip:!process.env.AIDES_COMPONENT_C
   const r=JSON.parse(execFileSync(process.execPath,[process.env.AIDES_COMPONENT_CLI,'test','component','test/fixtures/contracts.json','--json']))
   assert.equal(r.cases,cases.length)
 })
+
+test('Staging needs document versions for edits and limits inserted images to one',()=>{
+  const op=id=>api.operations.find(o=>o.id===id)
+  const draft=op('draft').input, edit=op('edit').input
+  assert.equal(draft.properties.handle,undefined)
+  assert.ok(edit.required.includes('handle'))
+  assert.deepEqual(edit.properties.params.required,['version','edits'])
+  for(const input of [draft,edit])assert.equal(input.properties.attachments.maxItems,1)
+  assert.equal(edit.properties.params.properties.edits.items.properties.scope.minItems,1)
+})

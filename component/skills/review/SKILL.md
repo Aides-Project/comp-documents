@@ -1,6 +1,6 @@
 ---
 name: review
-description: Find and cite a passage by heading in a selected DOCX, and review heading levels and paragraph styles.
+description: Draft reports, fill DOCX templates, review styles and edit paragraphs, headers and footers by anchor.
 ---
 
 Use only the current Documents binding on the authorized host with local inference.
@@ -22,3 +22,32 @@ Report structural review only. Do not promise exact pagination or PDF output.
 
 Stop on denial, revocation, wrong device, unsupported formats, offline host or limits.
 For stale versions, reselect and inspect again. Never reuse handles across callers or bindings.
+
+## Draft or edit an offline copy
+
+Ask for a new .docx leaf name. Offer a blank draft, a report (summary,
+evidence with sources, next steps), a paper (question, methods, findings,
+references), or minutes (when, decisions, owners). Ask for missing facts.
+Never invent sources. Use draft with name and params.blocks. Empty blocks
+create a blank page. For paragraphs use {"type":"paragraph","style":"Heading1","text":"Decisions"}.
+Use Title, Heading1 through Heading9 or Normal. One line per paragraph.
+Use {"type":"list","items":["Review","Approve"]} for bullets and
+{"type":"table","rows":[["Owner","Date"],["A","2026-09-01"]]} for equal-width rows.
+A user-selected PNG needs its own read grant. Supply exactly one handle in
+attachments and one {"type":"image","attachment":0,"description":"Chart"}.
+
+For a template or rewrite, first inspect its outline. Use edit with the original
+handle, new name and params.version from that inspection. In params.edits,
+use {"type":"replace","anchor":"p4","find":"{{date}}","text":"2026-09-01"}
+for a single unique match in one paragraph. Keep find as narrow as possible,
+including matches split across text runs. No more than one replacement per
+anchor. Use {"type":"insert","anchor":"p4","blocks":[...]} to add content
+after a paragraph. Keep all anchors relative to the inspected version.
+
+For an existing default header or footer, show its exact old and proposed text
+and all zero-based section numbers in headerScope or footerScope. Ask for explicit
+confirmation of that entire list before staging. Stop if the list is empty.
+Use {"type":"header","section":1,"scope":[0,1],"find":"Old","text":"New"}
+or type footer. Never break inherited sections or work around blocked content.
+Compare the returned result against the inspection paragraph by paragraph.
+Show changed passages and warnings. Staging alone never saves a file.

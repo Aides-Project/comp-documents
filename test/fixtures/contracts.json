@@ -153,5 +153,318 @@
       }
     },
     "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "draft",
+    "caller": "agent",
+    "input": {
+      "name": "Report.docx",
+      "params": {
+        "blocks": []
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "documents",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "name": "Report.docx",
+      "params": {
+        "blocks": [
+          {
+            "type": "paragraph",
+            "style": "Title",
+            "text": "Sprint"
+          },
+          {
+            "type": "paragraph",
+            "style": "Heading1",
+            "text": "Agenda"
+          },
+          {
+            "type": "paragraph",
+            "text": "When: {{date}}"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Design",
+              "Review"
+            ]
+          },
+          {
+            "type": "table",
+            "rows": [
+              [
+                "编号",
+                "Name"
+              ],
+              [
+                "01",
+                "A"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "documents",
+    "operation": "draft",
+    "caller": "agent",
+    "input": {
+      "name": "Report.docx",
+      "params": {
+        "blocks": [
+          {
+            "type": "paragraph",
+            "style": "Title",
+            "text": "Sprint"
+          },
+          {
+            "type": "paragraph",
+            "style": "Heading1",
+            "text": "Agenda"
+          },
+          {
+            "type": "paragraph",
+            "text": "When: {{date}}"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Design",
+              "Review"
+            ]
+          },
+          {
+            "type": "table",
+            "rows": [
+              [
+                "编号",
+                "Name"
+              ],
+              [
+                "01",
+                "A"
+              ]
+            ]
+          }
+        ]
+      },
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "draft",
+    "caller": "agent",
+    "input": {
+      "name": "Report.docx",
+      "params": {
+        "blocks": [
+          {
+            "type": "macro"
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "draft",
+    "caller": "agent",
+    "input": {
+      "name": "Report.docx",
+      "params": {
+        "blocks": [
+          {
+            "type": "paragraph",
+            "style": "Custom",
+            "text": "Agenda"
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "edit",
+    "caller": "agent",
+    "input": {
+      "name": "Copy.docx",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "attachments": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "params": {
+        "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "edits": [
+          {
+            "type": "replace",
+            "anchor": "p2",
+            "find": "{{date}}",
+            "text": "2026-10-01"
+          },
+          {
+            "type": "insert",
+            "anchor": "p2",
+            "blocks": [
+              {
+                "type": "image",
+                "attachment": 0,
+                "description": "Photo"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "documents",
+    "operation": "edit",
+    "caller": "agent",
+    "input": {
+      "name": "Copy.docx",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "attachments": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "params": {
+        "edits": [
+          {
+            "type": "replace",
+            "anchor": "p2",
+            "find": "{{date}}",
+            "text": "2026-10-01"
+          },
+          {
+            "type": "insert",
+            "anchor": "p2",
+            "blocks": [
+              {
+                "type": "image",
+                "attachment": 0,
+                "description": "Photo"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "edit",
+    "caller": "agent",
+    "input": {
+      "name": "Copy.docx",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "attachments": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "params": {
+        "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "edits": []
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "edit",
+    "caller": "agent",
+    "input": {
+      "name": "Copy.docx",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "attachments": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "params": {
+        "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "edits": [
+          {
+            "type": "replace",
+            "anchor": "p2",
+            "find": "{{date}}",
+            "text": "2026-10-01"
+          },
+          {
+            "type": "insert",
+            "anchor": "p2",
+            "blocks": [
+              {
+                "type": "image",
+                "attachment": 0,
+                "description": "Photo"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "edit",
+    "caller": "agent",
+    "input": {
+      "name": "Copy.docx",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "attachments": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "params": {
+        "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "edits": [
+          {
+            "type": "delete",
+            "anchor": "p1"
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "documents",
+    "operation": "edit",
+    "caller": "view",
+    "input": {
+      "name": "Copy.docx",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "attachments": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "params": {
+        "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "edits": [
+          {
+            "type": "header",
+            "section": 1,
+            "scope": [
+              0,
+              1
+            ],
+            "find": "Sprint",
+            "text": "Report"
+          }
+        ]
+      }
+    },
+    "expect": "accept"
   }
 ]

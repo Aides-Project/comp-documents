@@ -4,14 +4,14 @@
   "name": "Documents",
   "version": "1.0.0",
   "minAidesVersion": "0.9.0",
-  "description": "Read the structure of a selected Word document and cite exact paragraphs.",
+  "description": "Draft reports, inspect Word documents and edit selected paragraphs offline.",
   "license": "MIT",
   "keywords": ["DOCX", "Word", "outline", "文档", "大纲"],
   "connectors": [
     {"id": "documents", "name": "Selected documents", "entry": "connector/documents.json"}
   ],
   "skills": [
-    {"id": "review", "name": "Review a Word document", "entry": "skills/review/SKILL.md",
-      "requires": ["connector:documents"], "aliases": ["审阅文档", "引用段落"]}
+    {"id": "review", "name": "Draft and review Word documents", "entry": "skills/review/SKILL.md",
+      "requires": ["connector:documents"], "aliases": ["审阅文档", "引用段落", "起草报告", "填写文档模板", "会议记录"]}
   ]
 }
