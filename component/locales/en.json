@@ -111,7 +111,7 @@
   "pages.option.pdf": "PDF (.pdf)",
   "pages.option.word": "Word (.docx)",
   "pages.option.epub": "EPUB (.epub)",
-  "pages.result.saved": "Checked on the selected Mac · only “synced” confirms a system sync report",
+  "pages.result.saved": "Verified on the selected Mac · check sync separately on other devices",
   "pages.result.inspected": "Selected source · saved version only",
   "pages.result.open": "Temporary copy on the selected Mac",
   "pages.result.templates": "Templates on the selected Mac",
@@ -200,5 +200,17 @@
   "pages.action.page": "Add one blank page in a copy…",
   "pages.action.section": "Add one section in a copy…",
   "pages.sheet.structure": "Add a page or section",
-  "pages.note.help": "If unavailable, unlock the selected Mac, check Pages and Automation access, resolve dialogs and confirm the document is downloaded. For DOCX, use the separate offline editor."
+  "pages.note.help": "If unavailable, unlock the selected Mac, check Pages and Automation access, resolve dialogs and confirm the document is downloaded. For DOCX, use the separate offline editor.",
+  "ui.status.verified": "Verified",
+  "ui.status.opened": "Opened",
+  "ui.bool.true": "Yes",
+  "ui.bool.false": "No",
+  "ui.state.local": "Available on this Mac",
+  "ui.state.cloudOnly": "Cloud only",
+  "ui.state.downloading": "Downloading",
+  "ui.state.pendingUpload": "Upload pending",
+  "ui.state.synced": "Sync confirmed by the system",
+  "ui.state.conflict": "Conflict · check both versions",
+  "ui.state.error": "File error · check the destination",
+  "ui.state.unknown": "Sync status unknown"
 }

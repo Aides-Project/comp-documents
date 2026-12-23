@@ -88,6 +88,12 @@ test('Replacement rechecks the selected object and full replacement needs an ext
 
 test('English fallback, Simplified Chinese and native template labels are complete', () => {
   const native = ['ui.template_default','ui.template_clear','ui.template_next','ui.no_results']
+  for (const op of api.operations) {
+    for (const key of ['status','state']) {
+      for (const value of op.output.properties[key]?.enum ?? []) native.push('ui.'+key+'.'+value)
+    }
+  }
+  native.push('ui.bool.true','ui.bool.false')
   const names = [...JSON.stringify(page).matchAll(/@l10n:([\w.]+)/g)].map(m => m[1])
   for (const key of [...native,...names]) assert.ok(en[key]?.trim() && zh[key]?.trim(),key)
 })

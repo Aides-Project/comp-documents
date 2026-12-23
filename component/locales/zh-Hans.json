@@ -111,7 +111,7 @@
   "pages.option.pdf": "PDF (.pdf)",
   "pages.option.word": "Word (.docx)",
   "pages.option.epub": "EPUB (.epub)",
-  "pages.result.saved": "已在目标 Mac 核验 · 仅 synced 表示系统报告已同步",
+  "pages.result.saved": "已在目标 Mac 上核验 · 请另行检查其他设备的同步情况",
   "pages.result.inspected": "所选源文件 · 仅含已保存的内容",
   "pages.result.open": "目标 Mac 上的临时副本",
   "pages.result.templates": "目标 Mac 上的模板",
@@ -200,5 +200,17 @@
   "pages.action.page": "在副本中添加一个空白页…",
   "pages.action.section": "在副本中新增一节…",
   "pages.sheet.structure": "新增页面或章节",
-  "pages.note.help": "如不可用，请解锁目标 Mac，检查 Pages 和自动化权限，处理对话框并确认文稿已下载。如需编辑 DOCX，请使用独立的离线编辑器。"
+  "pages.note.help": "如不可用，请解锁目标 Mac，检查 Pages 和自动化权限，处理对话框并确认文稿已下载。如需编辑 DOCX，请使用独立的离线编辑器。",
+  "ui.status.verified": "已核验",
+  "ui.status.opened": "已打开",
+  "ui.bool.true": "是",
+  "ui.bool.false": "否",
+  "ui.state.local": "本机已有",
+  "ui.state.cloudOnly": "仅在云端",
+  "ui.state.downloading": "下载中",
+  "ui.state.pendingUpload": "等待上传",
+  "ui.state.synced": "系统已确认同步",
+  "ui.state.conflict": "发生冲突，请核对两个版本",
+  "ui.state.error": "文件出错，请检查目标位置",
+  "ui.state.unknown": "同步状态未知"
 }
