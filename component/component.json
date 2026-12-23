@@ -2,22 +2,32 @@
   "schemaVersion": 1,
   "id": "documents",
   "name": "Documents",
-  "version": "1.0.0",
-  "minAidesVersion": "0.8.0",
-  "description": "Draft reports, inspect Word documents and edit selected paragraphs offline.",
+  "version": "1.1.0",
+  "minAidesVersion": "0.8.1",
+  "description": "Draft and review DOCX offline, or use Pages on a selected Mac to edit copies and export to PDF, Word or EPUB.",
   "license": "MIT",
   "keywords": [
     "DOCX",
     "Word",
     "outline",
     "文档",
-    "大纲"
+    "大纲",
+    "Pages",
+    "Apple Pages",
+    "Pages 文稿",
+    "EPUB",
+    "PDF"
   ],
   "connectors": [
     {
       "id": "documents",
       "name": "Selected documents",
       "entry": "connector/documents.json"
+    },
+    {
+      "id": "applepages",
+      "name": "Pages on a Mac",
+      "entry": "connector/applepages.json"
     }
   ],
   "skills": [
@@ -34,6 +44,21 @@
         "起草报告",
         "填写文档模板",
         "会议记录"
+      ]
+    },
+    {
+      "id": "pages",
+      "name": "Create, edit and export Pages copies",
+      "entry": "skills/pages/SKILL.md",
+      "requires": [
+        "connector:applepages"
+      ],
+      "aliases": [
+        "Pages templates",
+        "Pages 月报",
+        "Pages 文稿占位符",
+        "导出 Pages 文稿",
+        "Pages 副本"
       ]
     }
   ],

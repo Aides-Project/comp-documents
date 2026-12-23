@@ -5,7 +5,7 @@
   "skill.review.name": "Draft and review Word documents",
   "ui.filter": "Find text or style",
   "ui.no_results": "No matches",
-  "component.description": "Draft reports, inspect Word documents and edit selected paragraphs offline.",
+  "component.description": "Draft and review DOCX offline, or use Pages on a selected Mac to edit copies and export to PDF, Word or EPUB.",
   "editor.title": "Documents",
   "editor.access": "Word document outline and editor",
   "editor.empty": "Create a draft or grant read access to a DOCX.",
@@ -77,5 +77,7 @@
   "action.receipt": "Look up receipt",
   "group.recover": "Do not repeat an uncertain write",
   "toggle.legend": "How to read style warnings",
-  "note.flags": "Level 0 means body text. Look for skipped heading levels (headingGap), inconsistent styles (mixedStyles) and protected passages (readOnlyParagraphs)."
+  "note.flags": "Level 0 means body text. Look for skipped heading levels (headingGap), inconsistent styles (mixedStyles) and protected passages (readOnlyParagraphs).",
+  "connector.applepages.name": "Pages on a Mac",
+  "skill.pages.name": "Create, edit and export Pages copies"
 }

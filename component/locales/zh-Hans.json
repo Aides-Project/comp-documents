@@ -5,7 +5,7 @@
   "skill.review.name": "起草与审阅 Word 文档",
   "ui.filter": "查找文字或样式",
   "ui.no_results": "无匹配结果",
-  "component.description": "离线起草报告、审阅 Word 文档并编辑指定段落。",
+  "component.description": "离线起草和审阅 DOCX，或在选定的 Mac 上使用 Pages 编辑副本并导出为 PDF、Word 或 EPUB。",
   "editor.title": "文档",
   "editor.access": "Word 文档大纲与编辑器",
   "editor.empty": "可新建草稿，或授权读取一份 DOCX。",
@@ -77,5 +77,7 @@
   "action.receipt": "查回执",
   "group.recover": "结果不明时请勿重复写入",
   "toggle.legend": "样式提示说明",
-  "note.flags": "0 级为正文。headingGap 表示标题跳级，mixedStyles 表示样式混用，readOnlyParagraphs 表示存在只读段落。"
+  "note.flags": "0 级为正文。headingGap 表示标题跳级，mixedStyles 表示样式混用，readOnlyParagraphs 表示存在只读段落。",
+  "connector.applepages.name": "Mac 上的 Pages 文稿",
+  "skill.pages.name": "创建、编辑和导出 Pages 文稿副本"
 }

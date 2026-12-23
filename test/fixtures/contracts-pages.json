@@ -1,0 +1,968 @@
+[
+  {
+    "connector": "applepages",
+    "operation": "templates",
+    "caller": "view",
+    "input": {
+      "offset": 0
+    },
+    "output": {
+      "items": [
+        {
+          "id": "1.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "name": "Report / 月报"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "templates",
+    "caller": "agent",
+    "input": {
+      "offset": 20
+    },
+    "output": {
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "part": "summary"
+    },
+    "output": {
+      "version": "source-v1",
+      "pages": 3,
+      "sections": 2,
+      "tables": 1,
+      "images": 1,
+      "hasBody": true,
+      "paragraphs": 12,
+      "textItems": 1,
+      "shapes": 1,
+      "placeholders": 2
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "part": "placeholder",
+      "index": 2
+    },
+    "output": {
+      "version": "source-v1",
+      "pages": 3,
+      "sections": 2,
+      "tables": 1,
+      "images": 1,
+      "hasBody": true,
+      "paragraphs": 12,
+      "textItems": 1,
+      "shapes": 1,
+      "placeholders": 2,
+      "tag": "month",
+      "text": "December / 十二月"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "part": "item",
+      "index": 1,
+      "offset": 4096
+    },
+    "output": {
+      "version": "source-v1",
+      "pages": 3,
+      "sections": 2,
+      "tables": 1,
+      "images": 1,
+      "hasBody": false,
+      "paragraphs": 0,
+      "textItems": 1,
+      "shapes": 1,
+      "placeholders": 2,
+      "text": "Overview / 概览",
+      "next": 8192
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "name": "Blank.pages"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Blank.pages",
+      "state": "local",
+      "pages": 1,
+      "sections": 1,
+      "tables": 0,
+      "images": 0
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "create",
+    "caller": "agent",
+    "input": {
+      "name": "月报.pages",
+      "template": "1.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "text": "Summary\n本月进展"
+    },
+    "output": {
+      "status": "verified",
+      "name": "月报.pages",
+      "state": "pendingUpload",
+      "pages": 3,
+      "sections": 2,
+      "tables": 1,
+      "images": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "open",
+    "caller": "view",
+    "input": {
+      "version": "source-v1"
+    },
+    "output": {
+      "status": "opened",
+      "pages": 3,
+      "sections": 2,
+      "tables": 1,
+      "images": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "savecopy",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Review.pages",
+      "state": "pendingUpload",
+      "pages": 3,
+      "sections": 2,
+      "tables": 1,
+      "images": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "export",
+    "caller": "agent",
+    "input": {
+      "version": "source-v1",
+      "name": "月报.pdf",
+      "format": "pdf"
+    },
+    "output": {
+      "status": "verified",
+      "name": "月报.pdf",
+      "state": "pendingUpload",
+      "pages": 3,
+      "sections": 2,
+      "tables": 1,
+      "images": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "export",
+    "caller": "agent",
+    "input": {
+      "version": "source-v1",
+      "name": "月报.docx",
+      "format": "word"
+    },
+    "output": {
+      "status": "verified",
+      "name": "月报.docx",
+      "state": "pendingUpload",
+      "pages": 3,
+      "sections": 2,
+      "tables": 1,
+      "images": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "export",
+    "caller": "agent",
+    "input": {
+      "version": "source-v1",
+      "name": "月报.epub",
+      "format": "epub"
+    },
+    "output": {
+      "status": "verified",
+      "name": "月报.epub",
+      "state": "pendingUpload",
+      "pages": 3,
+      "sections": 2,
+      "tables": 1,
+      "images": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "replace",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "part": "placeholder",
+      "index": 2,
+      "tag": "month",
+      "find": "December / 十二月",
+      "text": "January / 一月"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Review.pages",
+      "state": "pendingUpload",
+      "pages": 3,
+      "sections": 2,
+      "tables": 1,
+      "images": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "paragraph",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "index": 3,
+      "text": "Monthly review / 月报"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Review.pages",
+      "state": "pendingUpload",
+      "pages": 3,
+      "sections": 2,
+      "tables": 1,
+      "images": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "style",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "part": "paragraph",
+      "index": 3,
+      "size": 18,
+      "font": "Helvetica"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Review.pages",
+      "state": "pendingUpload",
+      "pages": 3,
+      "sections": 2,
+      "tables": 1,
+      "images": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "table",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "page": 2,
+      "rows": "Item\tValue\n进度\t80%"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Review.pages",
+      "state": "pendingUpload",
+      "pages": 3,
+      "sections": 2,
+      "tables": 2,
+      "images": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "image",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "page": 3,
+      "x": 0,
+      "y": 42,
+      "width": 160,
+      "height": 100
+    },
+    "output": {
+      "status": "verified",
+      "name": "Review.pages",
+      "state": "pendingUpload",
+      "pages": 3,
+      "sections": 2,
+      "tables": 1,
+      "images": 2
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Review.pages",
+      "state": "pendingUpload",
+      "pages": 4,
+      "sections": 2,
+      "tables": 1,
+      "images": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "section",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Review.pages",
+      "state": "pendingUpload",
+      "pages": 4,
+      "sections": 3,
+      "tables": 1,
+      "images": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "templates",
+    "caller": "automation",
+    "input": {
+      "offset": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "templates",
+    "caller": "view",
+    "input": {
+      "offset": 0,
+      "path": "ignored.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "inspect",
+    "caller": "automation",
+    "input": {
+      "part": "summary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "part": "summary",
+      "path": "ignored.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "create",
+    "caller": "automation",
+    "input": {
+      "name": "Blank.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "name": "Blank.pages",
+      "path": "ignored.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "open",
+    "caller": "automation",
+    "input": {
+      "version": "source-v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "open",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "path": "ignored.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "open",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "savecopy",
+    "caller": "automation",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "savecopy",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "path": "ignored.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "savecopy",
+    "caller": "view",
+    "input": {
+      "name": "Review.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "export",
+    "caller": "automation",
+    "input": {
+      "version": "source-v1",
+      "name": "月报.pdf",
+      "format": "pdf"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "月报.pdf",
+      "format": "pdf",
+      "path": "ignored.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "name": "月报.pdf",
+      "format": "pdf"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "replace",
+    "caller": "automation",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "part": "placeholder",
+      "index": 2,
+      "tag": "month",
+      "find": "December / 十二月",
+      "text": "January / 一月"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "replace",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "part": "placeholder",
+      "index": 2,
+      "tag": "month",
+      "find": "December / 十二月",
+      "text": "January / 一月",
+      "path": "ignored.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "replace",
+    "caller": "view",
+    "input": {
+      "name": "Review.pages",
+      "part": "placeholder",
+      "index": 2,
+      "tag": "month",
+      "find": "December / 十二月",
+      "text": "January / 一月"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "paragraph",
+    "caller": "automation",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "index": 3,
+      "text": "Monthly review / 月报"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "paragraph",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "index": 3,
+      "text": "Monthly review / 月报",
+      "path": "ignored.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "paragraph",
+    "caller": "view",
+    "input": {
+      "name": "Review.pages",
+      "index": 3,
+      "text": "Monthly review / 月报"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "style",
+    "caller": "automation",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "part": "paragraph",
+      "index": 3,
+      "size": 18,
+      "font": "Helvetica"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "style",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "part": "paragraph",
+      "index": 3,
+      "size": 18,
+      "font": "Helvetica",
+      "path": "ignored.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "style",
+    "caller": "view",
+    "input": {
+      "name": "Review.pages",
+      "part": "paragraph",
+      "index": 3,
+      "size": 18,
+      "font": "Helvetica"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "table",
+    "caller": "automation",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "page": 2,
+      "rows": "Item\tValue\n进度\t80%"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "table",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "page": 2,
+      "rows": "Item\tValue\n进度\t80%",
+      "path": "ignored.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "table",
+    "caller": "view",
+    "input": {
+      "name": "Review.pages",
+      "page": 2,
+      "rows": "Item\tValue\n进度\t80%"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "image",
+    "caller": "automation",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "page": 3,
+      "x": 0,
+      "y": 42,
+      "width": 160,
+      "height": 100
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "image",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "page": 3,
+      "x": 0,
+      "y": 42,
+      "width": 160,
+      "height": 100,
+      "path": "ignored.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "image",
+    "caller": "view",
+    "input": {
+      "name": "Review.pages",
+      "page": 3,
+      "x": 0,
+      "y": 42,
+      "width": 160,
+      "height": 100
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "page",
+    "caller": "automation",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "path": "ignored.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "name": "Review.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "section",
+    "caller": "automation",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "section",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "path": "ignored.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "section",
+    "caller": "view",
+    "input": {
+      "name": "Review.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "open",
+    "caller": "agent",
+    "input": {
+      "version": "source-v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "templates",
+    "caller": "view",
+    "input": {
+      "offset": -1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "name": "A.pages",
+      "template": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "part": "window"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "index": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "offset": 1048577
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "format": "html"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "replace",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "part": "paragraph",
+      "text": "x"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "style",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "part": "item",
+      "index": 2,
+      "size": 145
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "image",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "page": 1,
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "table",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "page": 1,
+      "rows": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "replace",
+    "caller": "widget",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "part": "body",
+      "text": "x"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "create",
+    "caller": "script",
+    "input": {
+      "name": "A.pages"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "paragraph",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "index": -1,
+      "text": "review"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "overwrite": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "section",
+    "caller": "view",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "deviceID": "another"
+    },
+    "expect": "deny"
+  }
+]
