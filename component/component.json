@@ -70,6 +70,14 @@
       "requires": [
         "connector:documents"
       ]
+    },
+    {
+      "id": "pages",
+      "name": "Pages documents",
+      "entry": "views/pages.json",
+      "requires": [
+        "connector:applepages"
+      ]
     }
   ]
 }
