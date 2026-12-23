@@ -47,7 +47,7 @@ permissions before updating and confirm existing bindings after upgrading.
    Each edit starts from the selected source. To continue from an output,
    select the new copy as the next source first. Nothing replaces the original.
 
-Use a unique literal match to change a passage. For a placeholder, verify the
+Use a unique, nonempty literal match to change a passage. An empty match is rejected. For a placeholder, verify the
 index and tag. Replacing all text requires enabling the extra option and may
 remove formatting throughout the selected object. Body paragraphs use one
 line each. Apply an installed PostScript font name, a size from 6 to 144 pt,

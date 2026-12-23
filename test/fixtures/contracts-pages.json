@@ -964,5 +964,44 @@
       "deviceID": "another"
     },
     "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "replace",
+    "caller": "agent",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "part": "body",
+      "text": "January",
+      "whole": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applepages",
+    "operation": "replace",
+    "caller": "agent",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "part": "body",
+      "text": "January",
+      "whole": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applepages",
+    "operation": "replace",
+    "caller": "agent",
+    "input": {
+      "version": "source-v1",
+      "name": "Review.pages",
+      "part": "body",
+      "text": "January",
+      "find": ""
+    },
+    "expect": "deny"
   }
 ]

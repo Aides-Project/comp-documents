@@ -146,6 +146,7 @@
         "part": "$state.replacePart",
         "index": "$state.replaceIndex",
         "tag": "$state.tag",
+        "whole": "$state.whole",
         "text": "$state.replacement"
       }
     },

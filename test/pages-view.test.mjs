@@ -80,7 +80,11 @@ test('Replacement rechecks the selected object and full replacement needs an ext
     assert.deepEqual(request('inspectreplace',draft),{part,index})
     assert.deepEqual(request('replace',draft,inspected),{part,index,version:inspected.version,name:'January.pages',
       tag:draft.tag,find:'December',text:'January'})
-    assert.equal(request('replaceall',draft,inspected).find,undefined)
+    assert.equal(request('replaceall',draft,inspected).whole,false)
+    const full = request('replaceall',{...draft,whole:true},inspected)
+    assert.equal(full.find,undefined)
+    assert.equal(full.whole,true)
+    assert.equal(request('replace',{...draft,whole:true},inspected).whole,undefined)
   }
   assert.equal(request('font',{},inspected).size,undefined)
   assert.equal(request('size',{},inspected).font,undefined)
@@ -104,7 +108,7 @@ test('Bilingual report fields reach the host contract, including all three expor
     t.after(() => rmSync(dir,{recursive:true,force:true}))
     const values = {
       newName:'月报.pages',newBody:'Report\n月报',copyName:'月报副本.pages',structureName:'Appendix.pages',
-      replaceName:'January.pages',replaceIndex:2,tag:'month',find:'December',replacement:'January',
+      replaceName:'January.pages',whole:true,replaceIndex:2,tag:'month',find:'December',replacement:'January',
       paragraphName:'Summary.pages',paragraphText:'Overview / 概览',styleName:'Heading.pages',font:'Helvetica',
       imageName:'Figures.pages',imagePage:3,tableName:'Progress.pages',tablePage:2,rows:'Item\t进展\nReport\t80%'
     }

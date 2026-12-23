@@ -2,6 +2,7 @@
 
 ## 1.1.0 (unreleased)
 
+- Require an explicit choice to replace all text in a Pages object.
 - Add a separate Pages source, skill and native editor for Aides 0.8.1.
 - Create a blank or template document, inspect selected content, edit and
   style a copy, insert a table or picture and request a page or section.

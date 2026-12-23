@@ -645,7 +645,7 @@
       "aliases": [
         "替换 Pages 正文、形状文字或占位符"
       ],
-      "description": "Inspect the selected object first. Use index 1 for body, otherwise supply the exact one-based object index. Only a placeholder accepts tag. An empty find replaces all text in that object. A nonempty find must match once. Formatting may change.",
+      "description": "Inspect the selected object first. Use index 1 for body, otherwise supply the exact one-based object index. Only a placeholder accepts tag. Pass a unique nonempty find for a partial edit. Only for an explicit full replacement, set whole to true and omit find. Formatting may change.",
       "input": {
         "type": "object",
         "additionalProperties": false,
@@ -685,9 +685,13 @@
             "minLength": 0,
             "maxLength": 1024
           },
+          "whole": {
+            "type": "boolean",
+            "enum": [true]
+          },
           "find": {
             "type": "string",
-            "minLength": 0,
+            "minLength": 1,
             "maxLength": 4096
           },
           "text": {

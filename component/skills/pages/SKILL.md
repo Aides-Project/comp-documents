@@ -40,8 +40,8 @@ new .pages leaf name, up to 160 UTF-8 bytes, in the approved folder only.
 
 - For replace, select body, item, shape or placeholder. Use the inspected
   index and the placeholder tag if available. Use a unique exact find for a
-  partial replacement. Empty find replaces the entire object. Require an
-  explicit request before replacing all text or clearing any object.
+  partial replacement. Never pass an empty find. Only on an explicit request
+  to replace the entire object or clear it, omit find and set whole to true.
 - For paragraph, provide a single line for that paragraph. For style, use
   paragraph, item or shape and a font PostScript name or a size of 6–144 pt.
 - For table, supply a rectangular grid of plain tab-separated cells, one
