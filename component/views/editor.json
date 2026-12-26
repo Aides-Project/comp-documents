@@ -1,5 +1,59 @@
 {
   "presentationVersion": 4,
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "documents",
+      "operation": "outline",
+      "layout": "list",
+      "fields": [
+        "result.paragraphs.text",
+        "result.paragraphs.anchor",
+        "result.paragraphs.level",
+        "result.paragraphs.blocked"
+      ]
+    },
+    {
+      "mode": "summary",
+      "connector": "documents",
+      "operation": "edit",
+      "layout": "list",
+      "fields": [
+        "result.paragraphs.text",
+        "result.paragraphs.anchor"
+      ]
+    },
+    {
+      "mode": "summary",
+      "connector": "documents",
+      "operation": "save",
+      "layout": "list",
+      "fields": [
+        "items.status",
+        "items.name"
+      ]
+    },
+    {
+      "mode": "summary",
+      "connector": "documents",
+      "operation": "overwrite",
+      "layout": "list",
+      "fields": [
+        "items.status",
+        "items.name"
+      ]
+    },
+    {
+      "mode": "summary",
+      "connector": "documents",
+      "operation": "receipt",
+      "layout": "list",
+      "fields": [
+        "items.status",
+        "items.name"
+      ]
+    }
+  ],
   "title": "@l10n:editor.title",
   "accessibility": "@l10n:editor.access",
   "emptyState": "@l10n:editor.empty",
@@ -508,7 +562,7 @@
         {
           "type": "multiline",
           "id": "text",
-          "title": "@l10n:field.text",
+          "title": "@l10n:field.replacement",
           "required": true,
           "initialField": "text"
         },

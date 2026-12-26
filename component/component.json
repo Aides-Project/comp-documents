@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "documents",
   "name": "Documents",
-  "version": "1.1.0",
-  "minAidesVersion": "0.8.1",
+  "version": "1.2.0",
+  "minAidesVersion": "0.8.3",
   "description": "Draft and review DOCX offline, or use Pages on a selected Mac to edit copies and export to PDF, Word or EPUB.",
   "license": "MIT",
   "keywords": [

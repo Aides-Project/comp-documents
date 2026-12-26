@@ -23,6 +23,12 @@ Report structural review only. Do not promise exact pagination or PDF output.
 Stop on denial, revocation, wrong device, unsupported formats, offline host or limits.
 For stale versions, reselect and inspect again. Never reuse handles across callers or bindings.
 
+Use only authorized results from this turn for Chat. The host presents the
+outline, staged paragraphs and write receipts separately. Never synthesize
+card fields. A partial outline may omit changes. Compare the exact authorized
+passages before review. Never infer a save from a staged result. Do not
+repeat an operation to populate, expand or restore a missing card.
+
 ## Draft or edit an offline copy
 
 Ask for a new .docx leaf name. Offer a blank draft, a report (summary,

@@ -6,9 +6,9 @@ Use Documents to draft a report or check a Word document offline. The editor
 shows the structure of a DOCX file so you can check the exact paragraph
 before saving a change. It cannot preview pagination or export a PDF.
 
-Documents 1.0.0 is the signed DOCX release. This repository also describes
-Pages support in the unreleased 1.1.0 development version. The Pages editor
-uses a separate connector and always saves to a new file.
+Documents 1.0.0 is the signed DOCX release. The unreleased 1.2.0 development
+version includes the separate Pages editor introduced in the 1.1.0 development
+tree and adds read-only Chat summaries. Pages always saves to a new file.
 
 ## Features
 
@@ -38,6 +38,30 @@ uses a separate connector and always saves to a new file.
 Ask in local Chat, “Which section mentions the launch? Quote the paragraph
 and check heading levels.” If the title repeats, select the intended section
 before continuing.
+
+### Check a result in Chat in the development version
+
+Ask a local model to show the outline of your selected Word document.
+Check the paragraph anchors, heading levels and read-only flags. A staged
+edit shows a preview. Compare the passages in the original and the draft
+before approving any save. A partial list may omit a change. Check the
+complete document in the editor. Only a successful write receipt with a
+matching digest confirms a save. Check pending or unknown results separately.
+
+For Pages, ask for an overview and review the launch request on the selected
+Mac. Chat shows structure counts without copying the inspected passage or
+placeholder tag onto the card. After an approved edit, check the new filename,
+local verification and sync state separately. A verified copy can still be
+waiting to upload.
+
+Cards use the approved results on the requesting device for a limited time.
+Expanding one does not reread the document, open Pages or repeat a write.
+To continue, open the matching authorized editor and reselect the source.
+Stop if the selection expires, access is revoked or the document changes.
+
+聊天卡片限发起设备临时查看。请按锚点核对大纲，区分暂存预览和实际写入回执。
+Pages 卡片显示结构统计与已复核副本的状态。展开历史消息不会启动 Pages。
+授权失效或文稿有变时，请回到原连接重新选择文稿。
 
 ### Draft and save a DOCX
 
@@ -131,7 +155,9 @@ automatically.
   projections. Aides includes the Office helper. DOCX work requires no
   Microsoft account, Office installation, Pages, Automation access or Widget.
   Use a local model for the Word review Skill.
-- Documents 1.1.0 requires Aides 0.8.1 or later on the host and client.
+- The current 1.2.0 development package requires Aides 0.8.3 or later on the
+  host and client with chat summary support. The earlier 1.1.0 development
+  package required Aides 0.8.1.
   Stay on 1.0.0 for older clients. To use the optional Pages editor, sign in
   to the selected Mac and install Pages there.
 - Both editors support English and Simplified Chinese. English is the
@@ -158,14 +184,15 @@ upgrading.
 
 ## Development
 
-Use Node 24.12+ and a separate checkout of Aides-Project/components at the
-commit pinned by .github/workflows/check.yml. Set AIDES_COMPONENT_CLI to its
-absolute cli/index.mts path. Read [the development checklist](AGENTS.md) before editing.
+Use Node 24.12+ and a separate checkout of Aides-Project/components. The
+workflow pin predates Chat declarations. For local 1.2.0 checks, set
+AIDES_COMPONENT_CLI to the absolute cli/index.mts path in a reviewed checkout
+supporting chatSummary v1. Update all workflow pins together once that revision
+is public. The original pin still applies to the earlier packages. Read
+[the development checklist](AGENTS.md) before editing.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
+export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:?Set the absolute path to a CLI with chatSummary v1}"
 for check in inspect validate locales test
 do
   node "$AIDES_COMPONENT_CLI" "$check" component || exit 1
@@ -182,6 +209,16 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 Test with synthetic files in a disposable debug workspace. Do not publish
 test archives. GitHub Releases are for following changes. Install official
 components only from the signed Aides catalog.
+
+### Chat verification
+
+Use an isolated debug host and the synthetic files below. Compare the two
+Sprint anchors in Chat. Verify a staged change appears separately from the
+write receipt. Decline a Pages inspection, then approve a fresh one and check
+the counts. Close Pages and expand the card. Confirm there is no new process,
+launch request or operation. Revoke the binding and verify that old cards no
+longer show fields or offer navigation. Repeat after expiry and from another
+device. Check both languages and an empty document.
 
 ### Offline verification
 

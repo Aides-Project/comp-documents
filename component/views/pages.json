@@ -1,5 +1,98 @@
 {
   "presentationVersion": 4,
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "applepages",
+      "operation": "inspect",
+      "layout": "table",
+      "fields": [
+        "pages",
+        "sections",
+        "hasBody",
+        "paragraphs",
+        "tables",
+        "images"
+      ]
+    },
+    {
+      "mode": "summary",
+      "connector": "applepages",
+      "operation": "replace",
+      "layout": "table",
+      "fields": [
+        "status",
+        "name",
+        "state"
+      ]
+    },
+    {
+      "mode": "summary",
+      "connector": "applepages",
+      "operation": "paragraph",
+      "layout": "table",
+      "fields": [
+        "status",
+        "name",
+        "state"
+      ]
+    },
+    {
+      "mode": "summary",
+      "connector": "applepages",
+      "operation": "style",
+      "layout": "table",
+      "fields": [
+        "status",
+        "name",
+        "state"
+      ]
+    },
+    {
+      "mode": "summary",
+      "connector": "applepages",
+      "operation": "table",
+      "layout": "table",
+      "fields": [
+        "status",
+        "name",
+        "state"
+      ]
+    },
+    {
+      "mode": "summary",
+      "connector": "applepages",
+      "operation": "image",
+      "layout": "table",
+      "fields": [
+        "status",
+        "name",
+        "state"
+      ]
+    },
+    {
+      "mode": "summary",
+      "connector": "applepages",
+      "operation": "page",
+      "layout": "table",
+      "fields": [
+        "status",
+        "name",
+        "state"
+      ]
+    },
+    {
+      "mode": "summary",
+      "connector": "applepages",
+      "operation": "section",
+      "layout": "table",
+      "fields": [
+        "status",
+        "name",
+        "state"
+      ]
+    }
+  ],
   "title": "@l10n:view.pages.name",
   "accessibility": "@l10n:pages.access",
   "emptyState": "@l10n:pages.empty",
