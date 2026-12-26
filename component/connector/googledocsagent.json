@@ -127,6 +127,11 @@
                 },
                 "partial": {
                   "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20000
                 }
               },
               "required": [

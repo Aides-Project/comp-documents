@@ -102,6 +102,22 @@
       "requires": [
         "connector:applepages"
       ]
+    },
+    {
+      "id": "googledocs",
+      "name": "Google Docs",
+      "entry": "views/googledocs.json",
+      "requires": [
+        "connector:googledocs"
+      ]
+    },
+    {
+      "id": "docxcopy",
+      "name": "Export Google Doc",
+      "entry": "views/docxcopy.json",
+      "requires": [
+        "connector:googledocs"
+      ]
     }
   ]
 }
