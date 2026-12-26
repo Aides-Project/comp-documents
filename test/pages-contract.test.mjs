@@ -14,7 +14,7 @@ const routes = {
 
 test('Pages has its own resource, exact effects and no automatic callers', () => {
   assert.equal(manifest.minAidesVersion, '0.8.3')
-  assert.deepEqual(manifest.connectors.map(c => c.id), ['documents', 'applepages'])
+  assert.deepEqual(manifest.connectors.map(c => c.id), ['documents', 'applepages', 'googledocs', 'googledocsagent'])
   assert.deepEqual(manifest.skills.find(s => s.id === 'pages').requires, ['connector:applepages'])
   assert.deepEqual(manifest.skills.find(s => s.id === 'review').requires, ['connector:documents'])
   assert.deepEqual(Object.keys(pages).sort(), ['operations', 'resources'])

@@ -30,7 +30,8 @@ function request(id, draft = {}, result) {
 
 test('Pages stays separate from Word and never launches on page load', () => {
   assert.deepEqual(manifest.views.map(v => [v.id,v.requires]), [
-    ['editor',['connector:documents']], ['pages',['connector:applepages']]
+    ['editor',['connector:documents']], ['pages',['connector:applepages']],
+    ['googledocs',['connector:googledocs']], ['docxcopy',['connector:googledocs']]
   ])
   assert.equal(page.presentationVersion,4)
   assert.deepEqual(page.dataSources ?? [],[])

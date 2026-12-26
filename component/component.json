@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "documents",
   "name": "Documents",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "minAidesVersion": "0.8.3",
-  "description": "Draft and review DOCX offline, or use Pages on a selected Mac to edit copies and export to PDF, Word or EPUB.",
+  "description": "Draft Word files offline, edit Pages copies on a Mac or review changes to one selected Google Doc.",
   "license": "MIT",
   "keywords": [
     "DOCX",
@@ -15,8 +15,8 @@
     "Pages",
     "Apple Pages",
     "Pages 文稿",
-    "EPUB",
-    "PDF"
+    "Google Docs",
+    "Google 文档"
   ],
   "connectors": [
     {
@@ -28,6 +28,16 @@
       "id": "applepages",
       "name": "Pages on a Mac",
       "entry": "connector/applepages.json"
+    },
+    {
+      "id": "googledocs",
+      "name": "Google Docs",
+      "entry": "connector/googledocs.json"
+    },
+    {
+      "id": "googledocsagent",
+      "name": "Google Docs for local Chat",
+      "entry": "connector/googledocsagent.json"
     }
   ],
   "skills": [
@@ -60,6 +70,20 @@
         "导出 Pages 文稿",
         "Pages 副本"
       ]
+    },
+    {
+      "id": "googledocs",
+      "name": "Review and edit a Google Doc",
+      "entry": "skills/googledocs/SKILL.md",
+      "requires": [
+        "connector:googledocsagent"
+      ],
+      "aliases": [
+        "Google Docs",
+        "Google 文档",
+        "谷歌文档段落",
+        "修改云文档"
+      ]
     }
   ],
   "views": [
@@ -77,6 +101,22 @@
       "entry": "views/pages.json",
       "requires": [
         "connector:applepages"
+      ]
+    },
+    {
+      "id": "googledocs",
+      "name": "Google Docs",
+      "entry": "views/googledocs.json",
+      "requires": [
+        "connector:googledocs"
+      ]
+    },
+    {
+      "id": "docxcopy",
+      "name": "Export Google Doc",
+      "entry": "views/docxcopy.json",
+      "requires": [
+        "connector:googledocs"
       ]
     }
   ]

@@ -1,0 +1,418 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.googledocs.name",
+  "accessibility": "@l10n:view.googledocs.name",
+  "emptyState": "@l10n:docs.empty",
+  "errorState": "@l10n:docs.error",
+  "state": {
+    "title": "",
+    "tab": "",
+    "paragraph": 0,
+    "start": 0,
+    "end": 0,
+    "heading": "",
+    "offset": 0,
+    "mode": "append",
+    "text": "",
+    "rows": 2,
+    "columns": 2
+  },
+  "actions": [
+    {
+      "id": "open",
+      "operation": "open",
+      "name": "@l10n:docs.op.open",
+      "input": {}
+    },
+    {
+      "id": "create",
+      "operation": "create",
+      "name": "@l10n:docs.op.create",
+      "input": {
+        "title": "$state.title"
+      }
+    },
+    {
+      "id": "read",
+      "operation": "read",
+      "name": "@l10n:docs.op.read",
+      "input": {
+        "tab": "$state.tab",
+        "paragraph": "$state.paragraph",
+        "start": "$state.start",
+        "end": "$state.end",
+        "heading": "$state.heading",
+        "offset": "$state.offset"
+      }
+    },
+    {
+      "id": "preview",
+      "operation": "preview",
+      "name": "@l10n:docs.op.preview",
+      "input": {
+        "tab": "$state.tab",
+        "paragraph": "$state.paragraph",
+        "start": "$state.start",
+        "end": "$state.end",
+        "mode": "$state.mode",
+        "text": "$state.text",
+        "rows": "$state.rows",
+        "columns": "$state.columns"
+      }
+    },
+    {
+      "id": "commit",
+      "operation": "commit",
+      "name": "@l10n:docs.op.commit",
+      "input": {
+        "tab": "$state.tab",
+        "paragraph": "$state.paragraph",
+        "start": "$state.start",
+        "end": "$state.end",
+        "mode": "$state.mode",
+        "text": "$state.text",
+        "rows": "$state.rows",
+        "columns": "$state.columns",
+        "review": "$result.review"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "navigation",
+          "target": "editor",
+          "title": "@l10n:docs.word"
+        },
+        {
+          "type": "navigation",
+          "target": "pages",
+          "title": "@l10n:docs.pages"
+        }
+      ]
+    },
+    {
+      "type": "binding",
+      "title": "@l10n:docs.source"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:docs.setup"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "button",
+          "action": "open",
+          "title": "@l10n:docs.op.open"
+        },
+        {
+          "type": "navigation",
+          "target": "docxcopy",
+          "title": "@l10n:view.docxcopy.name"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "open",
+      "title": "@l10n:docs.op.open",
+      "fields": [
+        "id",
+        "link"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:docs.field.id"
+        },
+        "link": {
+          "label": "@l10n:docs.field.link"
+        }
+      }
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:docs.op.create",
+      "children": [
+        {
+          "type": "binding",
+          "title": "@l10n:docs.source"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:docs.new"
+        },
+        {
+          "type": "input",
+          "id": "title",
+          "title": "@l10n:docs.field.title"
+        },
+        {
+          "type": "button",
+          "action": "create",
+          "title": "@l10n:docs.op.create"
+        },
+        {
+          "type": "result",
+          "action": "create",
+          "title": "@l10n:docs.op.create",
+          "fields": [
+            "title",
+            "id"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:docs.field.title"
+            },
+            "id": {
+              "label": "@l10n:docs.field.id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "@l10n:docs.find",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:docs.range"
+        },
+        {
+          "type": "input",
+          "id": "heading",
+          "title": "@l10n:docs.field.heading"
+        },
+        {
+          "type": "input",
+          "id": "tab",
+          "title": "@l10n:docs.field.tab"
+        },
+        {
+          "type": "number",
+          "id": "paragraph",
+          "title": "@l10n:docs.field.paragraph",
+          "integer": true
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "number",
+              "id": "start",
+              "title": "@l10n:docs.field.start",
+              "integer": true
+            },
+            {
+              "type": "number",
+              "id": "end",
+              "title": "@l10n:docs.field.end",
+              "integer": true
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "id": "offset",
+          "title": "@l10n:docs.field.offset",
+          "integer": true
+        },
+        {
+          "type": "button",
+          "action": "read",
+          "title": "@l10n:docs.op.read"
+        },
+        {
+          "type": "result",
+          "action": "read",
+          "title": "@l10n:docs.op.read",
+          "fields": [
+            "name",
+            "tab",
+            "paragraph",
+            "style",
+            "text",
+            "length",
+            "partial",
+            "editable",
+            "next"
+          ],
+          "itemsKey": "items",
+          "columns": {
+            "name": {
+              "label": "@l10n:docs.field.name"
+            },
+            "tab": {
+              "label": "@l10n:docs.field.tab"
+            },
+            "paragraph": {
+              "label": "@l10n:docs.field.paragraph"
+            },
+            "style": {
+              "label": "@l10n:docs.field.style"
+            },
+            "text": {
+              "label": "@l10n:docs.field.text",
+              "detail": true
+            },
+            "length": {
+              "label": "@l10n:docs.field.length"
+            },
+            "partial": {
+              "label": "@l10n:docs.field.partial"
+            },
+            "editable": {
+              "label": "@l10n:docs.field.editable"
+            },
+            "next": {
+              "label": "@l10n:docs.field.next"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "@l10n:docs.edit",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:docs.editHelp"
+        },
+        {
+          "type": "picker",
+          "id": "mode",
+          "title": "@l10n:docs.field.mode",
+          "options": [
+            "append",
+            "replace",
+            "bold",
+            "italic",
+            "underline",
+            "table"
+          ],
+          "optionLabels": [
+            "@l10n:docs.mode.append",
+            "@l10n:docs.mode.replace",
+            "@l10n:docs.mode.bold",
+            "@l10n:docs.mode.italic",
+            "@l10n:docs.mode.underline",
+            "@l10n:docs.mode.table"
+          ]
+        },
+        {
+          "type": "input",
+          "id": "text",
+          "title": "@l10n:docs.field.text"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "number",
+              "id": "rows",
+              "title": "@l10n:docs.field.rows",
+              "integer": true
+            },
+            {
+              "type": "number",
+              "id": "columns",
+              "title": "@l10n:docs.field.columns",
+              "integer": true
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "action": "preview",
+          "title": "@l10n:docs.op.preview"
+        },
+        {
+          "type": "result",
+          "action": "preview",
+          "title": "@l10n:docs.op.preview",
+          "fields": [
+            "title",
+            "id",
+            "tab",
+            "paragraph",
+            "mode",
+            "before",
+            "after"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:docs.field.title"
+            },
+            "id": {
+              "label": "@l10n:docs.field.id"
+            },
+            "tab": {
+              "label": "@l10n:docs.field.tab"
+            },
+            "paragraph": {
+              "label": "@l10n:docs.field.paragraph"
+            },
+            "mode": {
+              "label": "@l10n:docs.field.mode"
+            },
+            "before": {
+              "label": "@l10n:docs.field.before",
+              "detail": true
+            },
+            "after": {
+              "label": "@l10n:docs.field.after",
+              "detail": true
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "@l10n:docs.risk"
+        },
+        {
+          "type": "button",
+          "action": "commit",
+          "title": "@l10n:docs.op.commit"
+        },
+        {
+          "type": "result",
+          "action": "commit",
+          "title": "@l10n:docs.op.commit",
+          "fields": [
+            "title",
+            "id",
+            "tab",
+            "paragraph",
+            "mode",
+            "verified"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:docs.field.title"
+            },
+            "id": {
+              "label": "@l10n:docs.field.id"
+            },
+            "tab": {
+              "label": "@l10n:docs.field.tab"
+            },
+            "paragraph": {
+              "label": "@l10n:docs.field.paragraph"
+            },
+            "mode": {
+              "label": "@l10n:docs.field.mode"
+            },
+            "verified": {
+              "label": "@l10n:docs.field.verified"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

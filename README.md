@@ -6,9 +6,10 @@ Use Documents to draft a report or check a Word document offline. The editor
 shows the structure of a DOCX file so you can check the exact paragraph
 before saving a change. It cannot preview pagination or export a PDF.
 
-Documents 1.0.0 is the signed DOCX release. The unreleased 1.2.0 development
-version includes the separate Pages editor introduced in the 1.1.0 development
-tree and adds read-only Chat summaries. Pages always saves to a new file.
+Documents 1.0.0 is the signed DOCX release. The 1.3.0 development candidate
+keeps the Pages copy editor and Chat summaries. It adds a separately
+authorized Google Docs source. Google access awaits project, Picker and
+tool approval. [简体中文](README.zh-Hans.md)
 
 ## Features
 
@@ -20,6 +21,9 @@ tree and adds read-only Chat summaries. Pages always saves to a new file.
   approval to replace the original DOCX. Check a save by its receipt.
 - In development, create Pages documents from templates, edit a copy on
   a selected Mac and export to PDF, Word or EPUB.
+- In Google Docs, read a heading or paragraph across nested tabs. Review
+  a text change, a style or a table before updating the shared original.
+  Create a blank cloud document or export a new DOCX copy independently.
 
 ## Getting started
 
@@ -30,8 +34,53 @@ tree and adds read-only Chat summaries. Pages always saves to a new file.
    nearby text and select the intended paragraph.
 4. For questions in local Chat, enable **Draft and review Word documents**
    with the same connector. You can inspect the file without granting writes.
+5. For Google Docs, add that connection separately in Area settings. Choose
+   your account and one Google document with Picker. Enable only the actions
+   you need. The Google Docs page does not fetch data until you request it.
+   To start with no file, enable only **Create a blank Google Doc**. After
+   creation, select the document in Picker and enable reading.
 
 ## Examples
+
+### Edit one shared paragraph
+
+Open **Google Docs** and choose **Read selected paragraphs**. Start with
+both text fields blank and numeric fields at zero. An exact heading limits
+results to matching sections up to the next heading. Use the next offset
+on the last row to continue. Reset it to zero when changing filters.
+For duplicate headings, check tab IDs and paragraph numbers. Enter one tab
+ID and a one-based paragraph number. An excerpt is not the complete text.
+
+Select a UTF-16 range with a zero-based start and exclusive end. For
+“中😀文” use 1 and 3 for the emoji. End 0 reads to the paragraph end.
+Use **Replace** with new single-line text, or leave text empty to apply bold,
+italic or underline. For **Append** or **Insert table**, set both offsets
+to 0. A blank table goes after the paragraph and supports up to 10 rows
+and 10 columns. Compare the current paragraph and proposed effect. Check
+the file, tab and paragraph before applying within five minutes. Existing
+collaborators may see edits and Google may notify them. No sharing changes
+are requested. Only a verified read-back confirms the update.
+
+Use **Open original** for comments, linked text, unsupported content and
+read-only documents. The editor targets plain body paragraphs only, with a
+4,096-byte paragraph and 2,048-byte input limit. Large responses over
+2 MiB, inline objects and suggested edits may require the original editor.
+If the revision changes, read and compare again. If a create or edit is
+interrupted, check the original, Drive and Activity before another attempt.
+
+For a local conversation, separately authorize **Google Docs for local
+Chat** and select the same file again. Ask “Which paragraph under Budget
+in the Finance tab mentions renewals?” Confirm duplicate matches by ID.
+The host uses only Google's reviewed [read_doc](https://developers.google.com/workspace/docs/api/reference/mcp/tools_list/read_doc)
+and [update_doc](https://developers.google.com/workspace/docs/api/reference/mcp/tools_list/update_doc)
+tools. Without trusted structured tab and revision information, stop and
+open the original manually. Chat cannot create, open or export files.
+
+To export the complete current document, open **Export Google Doc**, verify
+the selected account and file, and grant storage and a dedicated output
+directory. Review the destination. Export saves a new DOCX and never writes
+to the source. Check the receipt and compare layout, comments and fonts.
+The host limits exports to 10,000,000 bytes. Revoking access keeps saved copies.
 
 ### Review a Word report
 
@@ -155,12 +204,12 @@ automatically.
   projections. Aides includes the Office helper. DOCX work requires no
   Microsoft account, Office installation, Pages, Automation access or Widget.
   Use a local model for the Word review Skill.
-- The current 1.2.0 development package requires Aides 0.8.3 or later on the
-  host and client with chat summary support. The earlier 1.1.0 development
+- The current 1.3.0 development package requires Aides 0.8.3 or later on the
+  host and client with Chat summaries and ecosystemServices 2. The earlier 1.1.0 development
   package required Aides 0.8.1.
   Stay on 1.0.0 for older clients. To use the optional Pages editor, sign in
   to the selected Mac and install Pages there.
-- Both editors support English and Simplified Chinese. English is the
+- All editors support English and Simplified Chinese. English is the
   fallback language.
 
 ## Permissions
@@ -175,19 +224,36 @@ automatically.
   approval. Grant only the actions and files you need. Authorize Chat,
   model access, file transfers and onward sharing separately.
 
-The component has no network operations, accounts, background tasks, scripts
-or datasets. Revoke grants or disable the Area to stop access. After rebinding
+- **Google Docs.** Only this source needs a network connection and a
+  Google account. Approved projects use openid and drive.file separately
+  for manual Docs REST and local Chat on the Docs MCP self-mode endpoint.
+  File access is limited to the selected account and document. Creating a
+  blank file is a separate grant. Export requires display and storage.
+  Local Chat requires explicit local model use. No cloud model, indexing,
+  vectorization, background refresh, training or long-term document cache.
+  Organizational restrictions, external approval, region and Google
+  quotas apply. Check [Google's usage tiers](https://developers.google.com/workspace/guides/quota-usage-tiers)
+  and [Workspace AI terms](https://workspace.google.com/terms/ai-tools/)
+  before enabling a project. Higher usage may incur provider charges.
+  Disconnect each connection in Aides and revoke it in Google Account.
+  Reconnect and pick the file again after permission changes.
+
+The offline DOCX editor and Pages keep their original permissions.
+There are no background tasks, package scripts or datasets. Revoke grants or disable the Area to stop access. After rebinding
 or restarting, select files again. Removing a binding or uninstalling keeps
 originals and saved copies in place. The Pages upgrade introduces no document
 store or data migration. Review permissions and check existing bindings when
-upgrading.
+upgrading. Do not automatically enable a new connection or previously
+disabled action. If an upgrade fails, keep the previous installation.
+For a rollback, restore the compatible package and workspace backup
+together. Do not map a Google binding onto an offline connector.
 
 ## Development
 
-Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout. Read [the development checklist](AGENTS.md) before editing.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) for the existing package baseline. For 1.3.0 use a matched local ecosystemServices 2 CLI, SDK and debug host until the corresponding tools are released. Keep public workflow pins unchanged. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout. Read [the development checklist](AGENTS.md) before editing.
 
 ~~~sh
-export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:?Set the absolute path to a CLI with chatSummary v1}"
+export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:?Set the absolute path to a CLI with ecosystemServices 2}"
 for check in inspect validate locales test
 do
   node "$AIDES_COMPONENT_CLI" "$check" component || exit 1
@@ -204,6 +270,17 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 Test with synthetic files in a disposable debug workspace. Do not publish
 test archives. GitHub Releases are for following changes. Install official
 components only from the signed Aides catalog.
+
+### Google Docs verification
+
+Run the four offline preview states in English and Simplified Chinese for
+views/googledocs.json and views/docxcopy.json. Use the synthetic contract
+cases in test/fixtures/contracts-googledocs.json. In a disposable host,
+install 1.2.0 first, then update in place. Check original bindings before
+adding a separate Google source. Run EcoE04Tests in the matching host.
+Use only approved test projects for live verification. Check revoked
+access, a second account, duplicate headings, interrupted writes, stale
+revisions, a read-only document and the saved copy independently.
 
 ### Chat verification
 

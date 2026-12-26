@@ -19,3 +19,11 @@
 - Keep the old installation available on a failed upgrade. Preserve the production catalog compatibility checks. Validate host packages in a compatible isolated test catalog before any authorized release.
 
 - For Pages, run all test/fixtures/contracts*.json fixtures against the workflow CLI. Keep actions aligned with the v1 Apple operation matrix. A Pages launch requires approval, including template selection and inspection. Do not add automatic data sources, script fallback, arbitrary paths or background calls. Keep template choices bound to the selected source and use the inspection version only once. Always publish to a new filename. Run the separate Pages and DOCX verification procedures in README.md.
+
+- For 1.3.0 use a matching Aides 0.8.3 ecosystemServices 2 host and local
+  CLI/SDK for candidate verification. Preserve the published workflow pins
+  until reviewed replacements are available. Google Docs is optional.
+  Never extend the DOCX or Pages grant to an online source. Human REST and
+  local Chat MCP use different projects and Picker selections. Keep review
+  tickets ephemeral, edits revision-locked and exports in a new file.
+  Run EcoE04Tests and check both new native pages separately in both locales.
