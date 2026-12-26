@@ -379,6 +379,21 @@
   ],
   "layout": [
     {
+      "type": "row",
+      "children": [
+        {
+          "type": "navigation",
+          "target": "editor",
+          "title": "@l10n:docs.word"
+        },
+        {
+          "type": "navigation",
+          "target": "googledocs",
+          "title": "@l10n:view.googledocs.name"
+        }
+      ]
+    },
+    {
       "type": "binding",
       "title": "@l10n:pages.source"
     },

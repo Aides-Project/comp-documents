@@ -1,0 +1,1495 @@
+[
+  {
+    "connector": "googledocs",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "中😀文",
+      "offset": 0
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [
+        {
+          "tab": "t.0",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        },
+        {
+          "tab": "t.1",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        }
+      ],
+      "next": 0
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "read",
+    "caller": "agent",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "中😀文",
+      "offset": 0
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [
+        {
+          "tab": "t.0",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        },
+        {
+          "tab": "t.1",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        }
+      ],
+      "next": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "read",
+    "caller": "automation",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "中😀文",
+      "offset": 0
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [
+        {
+          "tab": "t.0",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        },
+        {
+          "tab": "t.1",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        }
+      ],
+      "next": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "中😀文",
+      "offset": 0,
+      "documentId": "other"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [
+        {
+          "tab": "t.0",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        },
+        {
+          "tab": "t.1",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        }
+      ],
+      "next": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "中😀文",
+      "offset": 0
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [
+        {
+          "tab": "t.0",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        },
+        {
+          "tab": "t.1",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        }
+      ],
+      "next": 0,
+      "credential": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "Missing",
+      "offset": 0
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [],
+      "next": 0
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "read",
+    "caller": "agent",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "Missing",
+      "offset": 0
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [],
+      "next": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "read",
+    "caller": "automation",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "Missing",
+      "offset": 0
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [],
+      "next": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "Missing",
+      "offset": 0,
+      "documentId": "other"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [],
+      "next": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "Missing",
+      "offset": 0
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [],
+      "next": 0,
+      "credential": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "before": "中😀文",
+      "after": "中x文",
+      "review": "00000000-0000-0000-0000-000000000001"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "preview",
+    "caller": "agent",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "before": "中😀文",
+      "after": "中x文",
+      "review": "00000000-0000-0000-0000-000000000001"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "preview",
+    "caller": "automation",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "before": "中😀文",
+      "after": "中x文",
+      "review": "00000000-0000-0000-0000-000000000001"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2,
+      "documentId": "other"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "before": "中😀文",
+      "after": "中x文",
+      "review": "00000000-0000-0000-0000-000000000001"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "before": "中😀文",
+      "after": "中x文",
+      "review": "00000000-0000-0000-0000-000000000001",
+      "credential": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "commit",
+    "caller": "view",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2,
+      "review": "00000000-0000-0000-0000-000000000001"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "commit",
+    "caller": "agent",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2,
+      "review": "00000000-0000-0000-0000-000000000001"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "verified": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "commit",
+    "caller": "automation",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2,
+      "review": "00000000-0000-0000-0000-000000000001"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "verified": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "commit",
+    "caller": "view",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2,
+      "review": "00000000-0000-0000-0000-000000000001",
+      "documentId": "other"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "verified": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "commit",
+    "caller": "view",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2,
+      "review": "00000000-0000-0000-0000-000000000001"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "verified": true,
+      "credential": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "commit",
+    "caller": "view",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "verified": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Minutes"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "create",
+    "caller": "agent",
+    "input": {
+      "title": "Minutes"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "create",
+    "caller": "automation",
+    "input": {
+      "title": "Minutes"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Minutes",
+      "documentId": "other"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Minutes"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "credential": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "open",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "id": "doc_A",
+      "link": "https://docs.google.com/document/d/doc_A/edit"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "open",
+    "caller": "agent",
+    "input": {},
+    "output": {
+      "id": "doc_A",
+      "link": "https://docs.google.com/document/d/doc_A/edit"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "open",
+    "caller": "automation",
+    "input": {},
+    "output": {
+      "id": "doc_A",
+      "link": "https://docs.google.com/document/d/doc_A/edit"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "open",
+    "caller": "view",
+    "input": {
+      "documentId": "other"
+    },
+    "output": {
+      "id": "doc_A",
+      "link": "https://docs.google.com/document/d/doc_A/edit"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "open",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "id": "doc_A",
+      "link": "https://docs.google.com/document/d/doc_A/edit",
+      "credential": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "offset": 0,
+      "limit": 1
+    },
+    "output": {
+      "items": [],
+      "offset": 0,
+      "more": false,
+      "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "list",
+    "caller": "agent",
+    "input": {
+      "offset": 0,
+      "limit": 1
+    },
+    "output": {
+      "items": [],
+      "offset": 0,
+      "more": false,
+      "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "list",
+    "caller": "automation",
+    "input": {
+      "offset": 0,
+      "limit": 1
+    },
+    "output": {
+      "items": [],
+      "offset": 0,
+      "more": false,
+      "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "offset": 0,
+      "limit": 1,
+      "documentId": "other"
+    },
+    "output": {
+      "items": [],
+      "offset": 0,
+      "more": false,
+      "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "offset": 0,
+      "limit": 1
+    },
+    "output": {
+      "items": [],
+      "offset": 0,
+      "more": false,
+      "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "credential": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "receipt": "r1",
+      "items": [
+        {
+          "index": 0,
+          "name": "Google-Docs-1.docx",
+          "status": "ok",
+          "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "export",
+    "caller": "agent",
+    "input": {
+      "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "receipt": "r1",
+      "items": [
+        {
+          "index": 0,
+          "name": "Google-Docs-1.docx",
+          "status": "ok",
+          "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "export",
+    "caller": "automation",
+    "input": {
+      "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "receipt": "r1",
+      "items": [
+        {
+          "index": 0,
+          "name": "Google-Docs-1.docx",
+          "status": "ok",
+          "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "documentId": "other"
+    },
+    "output": {
+      "receipt": "r1",
+      "items": [
+        {
+          "index": 0,
+          "name": "Google-Docs-1.docx",
+          "status": "ok",
+          "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocs",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "receipt": "r1",
+      "items": [
+        {
+          "index": 0,
+          "name": "Google-Docs-1.docx",
+          "status": "ok",
+          "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      ],
+      "credential": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "read",
+    "caller": "agent",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "中😀文",
+      "offset": 0
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [
+        {
+          "tab": "t.0",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        },
+        {
+          "tab": "t.1",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        }
+      ],
+      "next": 0
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "中😀文",
+      "offset": 0
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [
+        {
+          "tab": "t.0",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        },
+        {
+          "tab": "t.1",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        }
+      ],
+      "next": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "read",
+    "caller": "automation",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "中😀文",
+      "offset": 0
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [
+        {
+          "tab": "t.0",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        },
+        {
+          "tab": "t.1",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        }
+      ],
+      "next": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "read",
+    "caller": "agent",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "中😀文",
+      "offset": 0,
+      "documentId": "other"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [
+        {
+          "tab": "t.0",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        },
+        {
+          "tab": "t.1",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        }
+      ],
+      "next": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "read",
+    "caller": "agent",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "中😀文",
+      "offset": 0
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [
+        {
+          "tab": "t.0",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        },
+        {
+          "tab": "t.1",
+          "name": "Notes",
+          "style": "HEADING_1",
+          "paragraph": 1,
+          "text": "中😀文",
+          "editable": true,
+          "length": 4,
+          "partial": false
+        }
+      ],
+      "next": 0,
+      "credential": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "read",
+    "caller": "agent",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "Missing",
+      "offset": 0
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [],
+      "next": 0
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "Missing",
+      "offset": 0
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [],
+      "next": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "read",
+    "caller": "automation",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "Missing",
+      "offset": 0
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [],
+      "next": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "read",
+    "caller": "agent",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "Missing",
+      "offset": 0,
+      "documentId": "other"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [],
+      "next": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "read",
+    "caller": "agent",
+    "input": {
+      "tab": "",
+      "paragraph": 0,
+      "start": 0,
+      "end": 0,
+      "heading": "Missing",
+      "offset": 0
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "items": [],
+      "next": 0,
+      "credential": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "preview",
+    "caller": "agent",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "before": "中😀文",
+      "after": "中x文",
+      "review": "00000000-0000-0000-0000-000000000001"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "before": "中😀文",
+      "after": "中x文",
+      "review": "00000000-0000-0000-0000-000000000001"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "preview",
+    "caller": "automation",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "before": "中😀文",
+      "after": "中x文",
+      "review": "00000000-0000-0000-0000-000000000001"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "preview",
+    "caller": "agent",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2,
+      "documentId": "other"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "before": "中😀文",
+      "after": "中x文",
+      "review": "00000000-0000-0000-0000-000000000001"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "preview",
+    "caller": "agent",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "before": "中😀文",
+      "after": "中x文",
+      "review": "00000000-0000-0000-0000-000000000001",
+      "credential": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "commit",
+    "caller": "agent",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2,
+      "review": "00000000-0000-0000-0000-000000000001"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "commit",
+    "caller": "view",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2,
+      "review": "00000000-0000-0000-0000-000000000001"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "verified": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "commit",
+    "caller": "automation",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2,
+      "review": "00000000-0000-0000-0000-000000000001"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "verified": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "commit",
+    "caller": "agent",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2,
+      "review": "00000000-0000-0000-0000-000000000001",
+      "documentId": "other"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "verified": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "commit",
+    "caller": "agent",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2,
+      "review": "00000000-0000-0000-0000-000000000001"
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "verified": true,
+      "credential": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googledocsagent",
+    "operation": "commit",
+    "caller": "agent",
+    "input": {
+      "tab": "t.1",
+      "paragraph": 1,
+      "start": 1,
+      "end": 3,
+      "mode": "replace",
+      "text": "x",
+      "rows": 2,
+      "columns": 2
+    },
+    "output": {
+      "id": "doc_A",
+      "title": "Minutes",
+      "tab": "t.1",
+      "paragraph": 1,
+      "mode": "replace",
+      "verified": true
+    },
+    "expect": "deny"
+  }
+]

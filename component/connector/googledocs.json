@@ -1,0 +1,787 @@
+{
+  "connections": [
+    {
+      "id": "googledocs",
+      "origin": "https://docs.googleapis.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "service",
+      "type": "directory"
+    }
+  ],
+  "operations": [
+    {
+      "id": "read",
+      "name": "Read selected paragraphs",
+      "aliases": [
+        "读取所选段落"
+      ],
+      "description": "List one page in tab order or narrow by exact heading, tab ID and paragraph. Use zero for all paragraphs or to read to the end.",
+      "connection": "googledocs",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "tab": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 128
+          },
+          "paragraph": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20000
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "heading": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 256
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20000
+          }
+        },
+        "required": [
+          "tab",
+          "paragraph",
+          "start",
+          "end",
+          "heading",
+          "offset"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tab": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "style": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 64
+                },
+                "paragraph": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20000
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 768
+                },
+                "editable": {
+                  "type": "boolean"
+                },
+                "length": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000000
+                },
+                "partial": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20000
+                }
+              },
+              "required": [
+                "tab",
+                "name",
+                "style",
+                "paragraph",
+                "text",
+                "editable",
+                "length",
+                "partial"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 12
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20000
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "items",
+          "next"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "googledocs"
+        }
+      }
+    },
+    {
+      "id": "preview",
+      "name": "Compare paragraph changes",
+      "aliases": [
+        "比较段落修改"
+      ],
+      "description": "Check the selected tab and paragraph. Review the range, existing content, effect and resulting text or table dimensions before applying.",
+      "connection": "googledocs",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "tab": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "paragraph": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20000
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "append",
+              "replace",
+              "bold",
+              "italic",
+              "underline",
+              "table"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2048
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "columns": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "tab",
+          "paragraph",
+          "start",
+          "end",
+          "mode",
+          "text",
+          "rows",
+          "columns"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "tab": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "paragraph": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20000
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "append",
+              "replace",
+              "bold",
+              "italic",
+              "underline",
+              "table"
+            ]
+          },
+          "before": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4096
+          },
+          "after": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4096
+          },
+          "review": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "tab",
+          "paragraph",
+          "mode",
+          "before",
+          "after",
+          "review"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "googledocs"
+        }
+      }
+    },
+    {
+      "id": "commit",
+      "name": "Apply reviewed change",
+      "aliases": [
+        "应用已核对的修改"
+      ],
+      "description": "Edit the shared original once under a revision lock. Collaborators can see the change. Verify by reading back.",
+      "connection": "googledocs",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "tab": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "paragraph": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20000
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "append",
+              "replace",
+              "bold",
+              "italic",
+              "underline",
+              "table"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2048
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "columns": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "review": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          }
+        },
+        "required": [
+          "tab",
+          "paragraph",
+          "start",
+          "end",
+          "mode",
+          "text",
+          "rows",
+          "columns",
+          "review"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "tab": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "paragraph": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20000
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "append",
+              "replace",
+              "bold",
+              "italic",
+              "underline",
+              "table"
+            ]
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "tab",
+          "paragraph",
+          "mode",
+          "verified"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "googledocs"
+        }
+      }
+    },
+    {
+      "id": "create",
+      "name": "Create a blank Google Doc",
+      "aliases": [
+        "新建空白 Google 文档"
+      ],
+      "description": "Create one document in your Google account. Choose it separately in Picker before editing.",
+      "connection": "googledocs",
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "googledocs"
+        }
+      }
+    },
+    {
+      "id": "open",
+      "name": "Open original in Google Docs",
+      "aliases": [
+        "打开 Google 文档原件"
+      ],
+      "description": "Confirm the selected file before opening it in a browser.",
+      "connection": "googledocs",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "link": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "id",
+          "link"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "googledocs"
+        }
+      }
+    },
+    {
+      "id": "list",
+      "name": "Resolve output folder",
+      "aliases": [
+        "确认输出目录"
+      ],
+      "description": "Use the output directory selected for this binding.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "format": "resource"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "handle": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mediaType": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "external",
+                    "managed",
+                    "staged",
+                    "directory"
+                  ]
+                },
+                "more": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "handle",
+                "name",
+                "size",
+                "mediaType",
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 200
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "items",
+          "offset",
+          "more"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "file",
+        "action": "list"
+      }
+    },
+    {
+      "id": "export",
+      "name": "Save a DOCX copy",
+      "aliases": [
+        "另存 DOCX 副本"
+      ],
+      "description": "Export this document to a new Word file in the approved folder. Never overwrite the source.",
+      "connection": "googledocs",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "directory"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "status": {
+                  "type": "string"
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "index",
+                "name",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "receipt",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "googledocs"
+        }
+      }
+    }
+  ]
+}

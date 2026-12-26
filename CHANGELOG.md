@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+## 1.3.0
+
+### Added
+
+- Select one Google Doc, browse nested tabs and read exact paragraphs.
+- Review and apply revision-locked text, style and table edits with read-back.
+- Create blank documents, open the original and export a new DOCX copy.
+- Separate the manual Google connection from local Chat over official MCP.
+- 新增独立 Google 文档来源，支持标签页、标题、段落和选区读取。
+  修改前比对，写后回读。另可新建、打开原件和导出 DOCX 副本。
+
+### Upgrade
+
+- Requires Aides 0.8.3 with ecosystemServices 2. Keep Word and Pages
+  bindings unchanged. Google access requires separate project approval,
+  account and file selection. No automatic data migration or cloud import.
+- 保留原有 Word、Pages 入口及授权选择。Google 需独立审核、登录和选取文件。
+
 ## 1.2.0
 
 ### Added
