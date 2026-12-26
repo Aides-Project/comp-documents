@@ -57,7 +57,7 @@ Word 文件与目录、Pages 自动化权限分别选择。Google 人工页面�
 
 ## 开发 {#development}
 
-参见[英文核验说明](README.md#development)。工作流继续固定正式工具版本。
+参见[英文核验说明](README.md#development)。使用[工作流固定的 CLI 和 SDK](.github/workflows/check.yml)及支持生态服务 v2 的调试宿主。
 本地用同版生态 CLI、SDK 和调试宿主验证。测试只使用合成数据及隔离工作区。
 
 ## 贡献 {#contributing}

@@ -7,7 +7,7 @@
 5. Run the README commands and node .aides-tools/cli/index.mts inspect. For pages, run AidesDesktop --component-preview path/to/page.json --state normal and repeat for empty, error and denied. In an isolated Aides workspace, test the final archive, binding and removal. Confirm retained user data. Fix failures and rerun. Report commands, results, hashes, untested conditions and risks.
 6. Treat local edits, changing user data, pushing a repository, creating repositories and publishing releases as distinct permissions. Never publish as part of a test. After explicit release authorization, push a vX.Y.Z tag matching the manifest. For independent repositories, confirm GitHub ZIP and .sha256 assets, source, version and digest. In Aides-Project, verify the current signed recommendation and public ZIP through the central publisher. Never inject registry credentials here. Development instructions cannot grant runtime access.
 
-7. Use presentation 4 for new UI (minimum host 0.8.0). English is fixed. Keep stable @l10n: references and validate locales/en.json and optional translations with the same tools used for packaging. Review English and translated previews including missing keys. A Skill without UI needs no dictionaries. Update both workflow pins together after upstream publication.
+7. Use presentation 4 for new UI (minimum host 0.8.0). English is fixed. Keep stable @l10n: references and validate locales/en.json and optional translations with the same tools used for packaging. Review English and translated previews including missing keys. A Skill without UI needs no dictionaries. After upstream publication, update all four references in check.yml, release.yml and showcase.yml together.
 
 8. Start with a standalone component. Review deferred needs when implementing a new workflow. Use independently granted resources for collaboration. Never call a neighboring package or infer trust from an ID. Keep data exportable after removal. Check each caller separately and do no work for hidden pages or unrelated chat. Test archival and revocation in a disposable debug host only. Production accepts the signed official catalog exclusively.
 
@@ -20,9 +20,8 @@
 
 - For Pages, run all test/fixtures/contracts*.json fixtures against the workflow CLI. Keep actions aligned with the v1 Apple operation matrix. A Pages launch requires approval, including template selection and inspection. Do not add automatic data sources, script fallback, arbitrary paths or background calls. Keep template choices bound to the selected source and use the inspection version only once. Always publish to a new filename. Run the separate Pages and DOCX verification procedures in README.md.
 
-- For 1.3.0 use a matching Aides 0.8.3 ecosystemServices 2 host and local
-  CLI/SDK for candidate verification. Preserve the published workflow pins
-  until reviewed replacements are available. Google Docs is optional.
+- For 1.3.0 use a matching Aides 0.8.3 ecosystemServices 2 host and the
+  CLI and SDK from the same revision as the workflows. Google Docs is optional.
   Never extend the DOCX or Pages grant to an online source. Human REST and
   local Chat MCP use different projects and Picker selections. Keep review
   tickets ephemeral, edits revision-locked and exports in a new file.

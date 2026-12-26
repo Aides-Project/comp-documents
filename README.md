@@ -250,7 +250,7 @@ together. Do not map a Google binding onto an offline connector.
 
 ## Development
 
-Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) for the existing package baseline. For 1.3.0 use a matched local ecosystemServices 2 CLI, SDK and debug host until the corresponding tools are released. Keep public workflow pins unchanged. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout. Read [the development checklist](AGENTS.md) before editing.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml). Use the CLI and SDK from that revision with an Aides 0.8.3 debug host supporting ecosystemServices 2. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout. Read [the development checklist](AGENTS.md) before editing.
 
 ~~~sh
 export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:?Set the absolute path to a CLI with ecosystemServices 2}"
