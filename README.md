@@ -184,12 +184,7 @@ upgrading.
 
 ## Development
 
-Use Node 24.12+ and a separate checkout of Aides-Project/components. The
-workflow pin predates Chat declarations. For local 1.2.0 checks, set
-AIDES_COMPONENT_CLI to the absolute cli/index.mts path in a reviewed checkout
-supporting chatSummary v1. Update all workflow pins together once that revision
-is public. The original pin still applies to the earlier packages. Read
-[the development checklist](AGENTS.md) before editing.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout. Read [the development checklist](AGENTS.md) before editing.
 
 ~~~sh
 export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:?Set the absolute path to a CLI with chatSummary v1}"
